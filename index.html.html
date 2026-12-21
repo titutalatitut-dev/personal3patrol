@@ -382,13 +382,13 @@
       <div class="flex flex-col xl:flex-row items-stretch xl:items-center justify-between gap-4">
         <div id="categoryTabs" class="flex flex-wrap items-center gap-2" role="tablist">
           <button type="button" data-category="all" class="cat-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-royal-800 text-white shadow-sm">
-            Semua Produk (18)
+            Semua Produk (20)
           </button>
           <button type="button" data-category="laptop" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-100 text-slate-700 hover:bg-indigo-50 hover:text-indigo-700">
-            💻 Laptop (8)
+            💻 Laptop (9)
           </button>
           <button type="button" data-category="printer" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-100 text-slate-700 hover:bg-indigo-50 hover:text-indigo-700">
-            🖨️ Printer (4)
+            🖨️ Printer (5)
           </button>
           <button type="button" data-category="ftth" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-100 text-slate-700 hover:bg-indigo-50 hover:text-indigo-700">
             🌐 FTTH & Jaringan (6)
@@ -1022,6 +1022,7 @@
             </svg>`;
         case 'printer-hp':
         case 'printer-epson':
+        case 'printer-canon':
           return `
             <svg viewBox="0 0 280 165" class="w-full h-36 mx-auto drop-shadow-md" xmlns="http://www.w3.org/2000/svg">
               <ellipse cx="140" cy="148" rx="105" ry="8" fill="#CBD5E1" opacity="0.6"/>
@@ -1037,7 +1038,7 @@
               <circle cx="218" cy="96" r="3" fill="#FACC15"/>
               <circle cx="218" cy="106" r="3" fill="#94A3B8"/>
               <rect x="82" y="106" width="96" height="36" rx="3" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
-              <rect x="94" y="114" width="72" height="5" rx="2" fill="${artType === 'printer-hp' ? '#2563EB' : '#4F46E5'}"/>
+              <rect x="94" y="114" width="72" height="5" rx="2" fill="${artType === 'printer-hp' ? '#2563EB' : artType === 'printer-canon' ? '#DC2626' : '#4F46E5'}"/>
               <rect x="94" y="123" width="54" height="4" rx="2" fill="#10B981"/>
               <rect x="94" y="131" width="62" height="4" rx="2" fill="#F59E0B"/>
             </svg>`;
@@ -1119,18 +1120,20 @@
       }
     }
 
-    // Complete Product Catalog Data (18 Items across 3 Categories)
-    // Panduan Status Stok per Produk:
+    // Complete Product Catalog Data (20 Items across 3 Categories)
+    // Panduan Edit Harga & Status Stok per Produk di VS Code:
+    // price        : Isi angka tanpa titik/Rp (contoh: 2150000). Isi 0 jika ingin tampil "Hubungi Admin"
     // stockStatus  : 'ready' | 'preorder' | 'out_of_stock'
     // preOrderNote : Catatan estimasi (contoh: 'Estimasi 3-5 Hari'), kosongkan ('') jika tidak perlu
     const PRODUCTS = [
-      // KATEGORI A: LAPTOP (8 Produk)
+      // KATEGORI A: LAPTOP (9 Produk)
       {
         id: 'lap-1',
         category: 'laptop',
         categoryLabel: 'Laptop',
         name: 'Colorful S1 CE500',
-        stockStatus: 'preorder',
+        price: 11000000,
+        stockStatus: 'out_of_stock',
         preOrderNote: 'Estimasi 3-5 Hari',
         badges: ['Produk Baru!', 'Performa Tinggi • Core i5'],
         imagePaths: [
@@ -1154,6 +1157,7 @@
         category: 'laptop',
         categoryLabel: 'Laptop',
         name: 'Colorful S1 CA300',
+        price: 7000000,
         stockStatus: 'ready',
         preOrderNote: '',
         badges: ['Produk Baru!', 'Core i3 Gen-12 • SSD 512GB'],
@@ -1178,6 +1182,7 @@
         category: 'laptop',
         categoryLabel: 'Laptop',
         name: 'Lenovo IdeaPad Slim 3',
+        price: 8700000,
         stockStatus: 'out_of_stock',
         preOrderNote: '',
         badges: ['Best Seller', 'Include Office + Win 11 Ori'],
@@ -1202,6 +1207,7 @@
         category: 'laptop',
         categoryLabel: 'Laptop',
         name: 'Acer Aspire Go 14',
+        price: 8900000,
         stockStatus: 'ready',
         preOrderNote: '',
         badges: ['Produk Baru!', 'Layar WUXGA + Office Ori'],
@@ -1226,6 +1232,7 @@
         category: 'laptop',
         categoryLabel: 'Laptop',
         name: 'Acer Aspire Lite 14',
+        price: 8800000,
         stockStatus: 'ready',
         preOrderNote: '',
         badges: ['Stylish Rose Gold', 'Ryzen 3 • Desain Ringan'],
@@ -1250,6 +1257,7 @@
         category: 'laptop',
         categoryLabel: 'Laptop',
         name: 'Acer Aspire Lite 14',
+        price: 7800000,
         stockStatus: 'ready',
         preOrderNote: '',
         badges: ['silver', 'Intel® Core™ Celeron N4500 • Desain Ringan'],
@@ -1274,6 +1282,7 @@
         category: 'laptop',
         categoryLabel: 'Laptop',
         name: 'Advan Workmate',
+        price: 6800000,
         stockStatus: 'ready',
         preOrderNote: '',
         badges: ['Produk Baru!', 'Ryzen 5 • Hemat & Andal'],
@@ -1298,6 +1307,7 @@
         category: 'laptop',
         categoryLabel: 'Laptop',
         name: 'ASUS VivoBook Go 14',
+        price: 8800000,
         stockStatus: 'ready',
         preOrderNote: '',
         badges: ['Produk Baru!', 'Ryzen 3-7320 • Win 11 + Office'],
@@ -1319,6 +1329,7 @@
         category: 'laptop',
         categoryLabel: 'Laptop',
         name: 'MSI Modern 14',
+        price: 10300000,
         stockStatus: 'ready',
         preOrderNote: '',
         badges: ['Produk Baru!', 'Intel Core i5 Gen-13'],
@@ -1336,12 +1347,13 @@
         ]
       },
 
-      // KATEGORI B: PRINTER (4 Produk)
+      // KATEGORI B: PRINTER (5 Produk)
       {
         id: 'prt-1',
         category: 'printer',
         categoryLabel: 'Printer',
         name: 'HP Ink Tank 315',
+        price: 2000000,
         stockStatus: 'ready',
         preOrderNote: '',
         badges: ['Produk Baru!', '100% Original'],
@@ -1366,6 +1378,7 @@
         category: 'printer',
         categoryLabel: 'Printer',
         name: 'Epson EcoTank L121',
+        price: 1900000,
         stockStatus: 'ready',
         preOrderNote: '',
         badges: ['100% Original', 'Garansi Resmi 2 Tahun'],
@@ -1389,6 +1402,7 @@
         category: 'printer',
         categoryLabel: 'Printer',
         name: 'Epson EcoTank L3211',
+        price: 2600000,
         stockStatus: 'ready',
         preOrderNote: '',
         badges: ['Best Seller • 100% Original', 'Garansi 2 Tahun'],
@@ -1412,6 +1426,7 @@
         category: 'printer',
         categoryLabel: 'Printer',
         name: 'Epson EcoTank L3251',
+        price: 3000000,
         stockStatus: 'ready',
         preOrderNote: '',
         badges: ['Wi-Fi & Wi-Fi Direct', '100% Original'],
@@ -1430,6 +1445,32 @@
           { label: 'Garansi', value: 'Garansi Resmi Epson 2 Tahun' }
         ]
       },
+      {
+        id: 'prt-5',
+        category: 'printer',
+        categoryLabel: 'Printer',
+        name: 'Canon PIXMA G2010',
+        price: 2100000,
+        stockStatus: 'ready',
+        preOrderNote: '',
+        badges: ['100% Original', 'Print, Scan, Copy'],
+        imagePaths: [
+          'images/CANON.webp',
+          'images/canon-g2010.webp',
+          'images/canon-pixma-g2010.jpg'
+        ],
+        artType: 'printer-canon',
+        shortSpecs: ['Print, Scan, Copy (A4/Letter) • USB 2.0', 'Resolusi 4.800 × 1.200 dpi • 8,8 / 5,0 ipm', 'Tinta GI-790 (6.000 Hitam / 7.000 Warna)'],
+        fullSpecs: [
+          { label: 'Fungsi', value: 'Print, Scan, Copy (maksimal dokumen A4/Letter)' },
+          { label: 'Resolusi Cetak', value: 'Hingga 4.800 × 1.200 dpi' },
+          { label: 'Kecepatan Cetak', value: 'Sekitar 8,8 ipm (hitam) / 5,0 ipm (warna)' },
+          { label: 'Tinta & Estimasi Yield', value: 'Botol GI-790 (PGBK hingga 6.000 halaman, C/M/Y hingga 7.000 halaman)' },
+          { label: 'Pemindai (Scanner)', value: 'Flatbed CIS, resolusi optik 600 × 1.200 dpi' },
+          { label: 'Konektivitas & Layar', value: 'USB 2.0 Hi-Speed (tanpa Wi-Fi), LCD monokrom 1,2 inci' },
+          { label: 'Kompatibilitas OS', value: 'Windows (termasuk dukungan driver resmi untuk Windows 11/10/8.1/7 SP1); tidak mendukung macOS' }
+        ]
+      },
 
       // KATEGORI C: FTTH & JARINGAN (6 Produk)
       {
@@ -1437,6 +1478,7 @@
         category: 'ftth',
         categoryLabel: 'FTTH & Jaringan',
         name: 'ONT / Modem XPON Dual Band AC1200',
+        price: 0,
         stockStatus: 'ready',
         preOrderNote: '',
         badges: ['Support EPON & GPON'],
@@ -1457,6 +1499,7 @@
         category: 'ftth',
         categoryLabel: 'FTTH & Jaringan',
         name: 'Kabel Dropcore FTTH 1 Core / 2 Core (1000m)',
+        price: 0,
         stockStatus: 'ready',
         preOrderNote: '',
         badges: ['Seling Baja Kuat • G657A1'],
@@ -1477,6 +1520,7 @@
         category: 'ftth',
         categoryLabel: 'FTTH & Jaringan',
         name: 'Router Wi-Fi & Access Point Gigabit',
+        price: 0,
         stockStatus: 'ready',
         preOrderNote: '',
         badges: ['Jangkauan Luas • Multi-User'],
@@ -1497,6 +1541,7 @@
         category: 'ftth',
         categoryLabel: 'FTTH & Jaringan',
         name: 'Paket Aksesoris Instalasi FTTH Lengkap',
+        price: 0,
         stockStatus: 'ready',
         preOrderNote: '',
         badges: ['Siap Pasang Lapangan'],
@@ -1515,12 +1560,13 @@
         id: 'net-5',
         category: 'ftth',
         categoryLabel: 'FTTH & Jaringan',
-        name: 'Optical Fiber Fusion Splicer (Signal Fire Series)',
+        name: 'Optical Fiber Fusion Splicer AI 9(Signal Fire Series)',
+        price: 10900000,
         stockStatus: 'ready',
         preOrderNote: '',
         badges: ['Produk Baru!', 'Laci Toolkit Terintegrasi'],
         imagePaths: [
-          'images/image_800e31.png',
+          'images/AI9.webp',
           'image_800e31.png',
           'images/fusion-splicer.png'
         ],
@@ -1537,12 +1583,13 @@
         id: 'net-6',
         category: 'ftth',
         categoryLabel: 'FTTH & Jaringan',
-        name: 'Fusion Splicer Core Alignment FTTH Pro Kit',
+        name: 'Fusion Splicer Global GL09s ',
+        price: 10700000,
         stockStatus: 'ready',
         preOrderNote: '',
-        badges: ['6 Motor Core Alignment', 'Siap Proyek Lapangan'],
+        badges: ['Produk Baru!', 'Siap Proyek Lapangan'],
         imagePaths: [
-          'images/fusion-splicer-pro.jpg',
+          'images/GL.webp',
           'images/splicer-ftth-pro.jpg'
         ],
         artType: 'ftth-splicer',
@@ -1561,6 +1608,33 @@
     let activeStockFilter = 'all';
     let searchQuery = '';
     let inquiryCart = [];
+
+    // Helper Cek & Format Harga Rupiah
+    function hasPrice(price) {
+      if (typeof price === 'number') return price > 0;
+      if (typeof price === 'string') {
+        const trimmed = price.trim();
+        return Boolean(trimmed && trimmed !== '0');
+      }
+      return false;
+    }
+
+    function formatPrice(price) {
+      if (typeof price === 'number' && price > 0) {
+        return 'Rp ' + price.toLocaleString('id-ID');
+      }
+      if (typeof price === 'string') {
+        const trimmed = price.trim();
+        if (trimmed && trimmed !== '0') {
+          if (/^\d[\d.]*$/.test(trimmed)) {
+            const numeric = Number(trimmed.replace(/\./g, ''));
+            if (numeric > 0) return 'Rp ' + numeric.toLocaleString('id-ID');
+          }
+          return trimmed;
+        }
+      }
+      return 'Hubungi Admin';
+    }
 
     // Helper Konfigurasi Status Stok (Ready / Pre-Order / Stok Kosong)
     function getStockInfo(product) {
@@ -1677,19 +1751,20 @@
       `;
     }
 
-    // Helper: Build WhatsApp Direct URL for Single Product (Menyesuaikan Status Stok)
+    // Helper: Build WhatsApp Direct URL for Single Product (Menyesuaikan Status Stok & Harga)
     function buildSingleWaUrl(product) {
       const summary = product.shortSpecs.join(', ');
       const status = product.stockStatus || 'ready';
       const note = (product.preOrderNote || '').trim();
+      const pricePart = hasPrice(product.price) ? ` [Harga: ${formatPrice(product.price)}]` : '';
       let message = '';
 
       if (status === 'preorder') {
-        message = `Halo Personal Komputer 3 Patrol, saya tertarik ikut *Pre-Order* produk *${product.name}* (${summary})${note ? ` [${note}]` : ''}. Mohon info harga, DP, dan estimasi unit ready. Terima kasih!`;
+        message = `Halo Personal Komputer 3 Patrol, saya tertarik ikut *Pre-Order* produk *${product.name}* (${summary})${pricePart}${note ? ` [${note}]` : ''}. Mohon info ${hasPrice(product.price) ? 'DP dan estimasi unit ready' : 'harga, DP, dan estimasi unit ready'}. Terima kasih!`;
       } else if (status === 'out_of_stock') {
-        message = `Halo Personal Komputer 3 Patrol, saya melihat produk *${product.name}* (${summary}) sedang *Stok Kosong*. Kira-kira kapan barangnya restock kembali dan berapa estimasi harganya? Terima kasih!`;
+        message = `Halo Personal Komputer 3 Patrol, saya melihat produk *${product.name}* (${summary})${pricePart} sedang *Stok Kosong*. Kira-kira kapan barangnya restock kembali${hasPrice(product.price) ? '' : ' dan berapa estimasi harganya'}? Terima kasih!`;
       } else {
-        message = `Halo Personal Komputer 3 Patrol, saya tertarik memesan produk *${product.name}* (${summary}) [Status: Ready Stok]. Apakah stoknya tersedia dan berapa harganya?`;
+        message = `Halo Personal Komputer 3 Patrol, saya tertarik memesan produk *${product.name}* (${summary})${pricePart} [Status: Ready Stok]. Apakah stoknya tersedia${hasPrice(product.price) ? '' : ' dan berapa harganya'}?`;
       }
 
       return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}`;
@@ -1778,9 +1853,14 @@
               </div>
 
               <div class="p-5">
-                <h3 onclick="openSpecModal('${product.id}')" class="cursor-pointer font-display font-extrabold text-lg text-slate-900 hover:text-indigo-700 transition leading-snug mb-3">
+                <h3 onclick="openSpecModal('${product.id}')" class="cursor-pointer font-display font-extrabold text-lg text-slate-900 hover:text-indigo-700 transition leading-snug mb-1.5">
                   ${product.name}
                 </h3>
+                <div class="mb-3">
+                  <span class="font-display font-extrabold ${hasPrice(product.price) ? 'text-lg sm:text-xl text-royal-800' : 'text-sm text-slate-500'}">
+                    ${formatPrice(product.price)}
+                  </span>
+                </div>
                 <ul class="space-y-2">
                   ${specsHtml}
                 </ul>
@@ -1893,6 +1973,10 @@
             <span class="w-2 h-2 rounded-full ${stockInfo.dotClass}"></span>
             <span>${stockInfo.label}</span>
           </span>
+        </li>
+        <li class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 bg-indigo-50/70 px-4 py-2.5 rounded-xl border border-indigo-200/70">
+          <span class="text-slate-600 font-medium">Harga</span>
+          <span class="font-display font-extrabold text-base ${hasPrice(product.price) ? 'text-royal-800' : 'text-slate-600'} sm:text-right">${formatPrice(product.price)}</span>
         </li>
       ` + product.fullSpecs.map(item => `
         <li class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 bg-slate-50 px-4 py-2.5 rounded-xl border border-slate-200/70">
@@ -2028,6 +2112,7 @@
               </div>
               <h4 class="font-display font-bold text-sm text-slate-900 truncate">${product.name}</h4>
               <p class="text-[11px] text-slate-500 truncate">${product.shortSpecs[0]}</p>
+              <p class="text-[11px] font-extrabold ${hasPrice(product.price) ? 'text-royal-800' : 'text-slate-500'} mt-0.5">${formatPrice(product.price)}</p>
             </div>
             <div class="flex items-center gap-2 shrink-0">
               <button type="button" onclick="updateCartQty('${item.id}', -1)" class="w-7 h-7 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 font-bold text-slate-700">−</button>
@@ -2049,7 +2134,8 @@
       const lines = inquiryCart.map((item, i) => {
         const p = PRODUCTS.find(prod => prod.id === item.id);
         const stockInfo = getStockInfo(p);
-        return `${i + 1}. *${p.name}* [${stockInfo.shortLabel}] (${item.qty} unit) - ${p.shortSpecs[0]}`;
+        const priceText = hasPrice(p.price) ? ` - ${formatPrice(p.price)}` : '';
+        return `${i + 1}. *${p.name}* [${stockInfo.shortLabel}] (${item.qty} unit)${priceText} - ${p.shortSpecs[0]}`;
       }).join('\n');
 
       const fullMessage = `Halo Personal Komputer 3 Patrol, saya ingin menanyakan ketersediaan stok & daftar harga untuk produk berikut:\n\n${lines}\n\nMohon infonya. Terima kasih!`;
